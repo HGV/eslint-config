@@ -10,5 +10,6 @@ logs
 node_modules
 temp
 dist
-.vscode
+.vscode/*
+!.vscode/settings.json
 report
