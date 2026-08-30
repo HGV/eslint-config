@@ -59,7 +59,7 @@ const nodeConfig = (options: { addHGVPlugins?: boolean }) => {
           { cases: { camelCase: true, pascalCase: true } },
         ],
         "unicorn/no-array-for-each": "off",
-        "unicorn/prevent-abbreviations":"off",
+        "unicorn/prevent-abbreviations": "off",
         "unicorn/no-array-reduce": "off",
         "unicorn/no-await-expression-member": "off",
         "unicorn/no-nested-ternary": "off",

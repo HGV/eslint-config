@@ -1,5 +1,5 @@
 import { useState } from "react";
-import {xmlalala} from "./myimport"
+import { xmlalala } from "./myimport";
 
 function foo() {
   const state = useState();
@@ -9,7 +9,7 @@ function foo() {
   //Editor does not recognize that state is an indirection for useState result, so it is checked
   const bar = state["http"];
 
-  const val = val
+  const val = val;
   return useState;
 }
 

@@ -7,7 +7,7 @@ const checkForApostrophes = (
   /**
    * Get the starting point of the node in the source file (this should include the quotations which is default behavior for node.range)
    */
-  getRangeStart: () => number
+  getRangeStart: () => number,
 ) => {
   const matches = text.matchAll(/([a-zA-Z0-9])'([a-zA-Z0-9])/gi);
   for (const match of matches) {

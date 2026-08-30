@@ -30,7 +30,7 @@ interface ESLintPluginMeta<Namespace extends string> {
 
 interface ESLintPlugin<
   Namespace extends string,
-  Rules extends Record<string, ESLintRule>
+  Rules extends Record<string, ESLintRule>,
 > {
   meta: ESLintPluginMeta<Namespace>;
   rules: Rules;
@@ -38,7 +38,7 @@ interface ESLintPlugin<
 
 export const defineRule = <Options, Name extends string>(
   name: Name,
-  rule: ESLintRule
+  rule: ESLintRule,
 ): EsLintCompleteRule<Options, Name> => {
   return {
     name,
@@ -48,7 +48,7 @@ export const defineRule = <Options, Name extends string>(
 
 export type ESLintPluginRules<
   Rules extends Record<string, ESLintRule>,
-  Prefix extends string = never
+  Prefix extends string = never,
 > = Prefix extends never
   ? Rules
   : {
@@ -64,10 +64,10 @@ export type ESLintPluginRules<
  */
 export const definePlugin = <
   Namespace extends string,
-  Rules extends Record<string, ESLintRule>
+  Rules extends Record<string, ESLintRule>,
 >(
   namespace: Namespace,
-  rules: Rules
+  rules: Rules,
 ): ESLintPlugin<Namespace, Rules> => {
   return {
     meta: {

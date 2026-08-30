@@ -327,8 +327,7 @@ export interface PackageJSON {
  * See: https://docs.npmjs.com/cli/v11/using-npm/scripts#pre--post-scripts
  */
 type PackageJSONScriptWithPreAndPost<S extends string> =
-  | S
-  | `${"pre" | "post"}${S}`;
+  S | `${"pre" | "post"}${S}`;
 
 /**
  * See: https://docs.npmjs.com/cli/v11/using-npm/scripts#life-cycle-operation-order
@@ -398,12 +397,8 @@ type PackageJSONExportKey =
 
 type PackageJSONExportsObject = {
   [P in PackageJSONExportKey]?:
-    | string
-    | PackageJSONExportsObject
-    | (string | PackageJSONExportsObject)[];
+    string | PackageJSONExportsObject | (string | PackageJSONExportsObject)[];
 };
 
 export type PackageJSONExports =
-  | string
-  | PackageJSONExportsObject
-  | (string | PackageJSONExportsObject)[];
+  string | PackageJSONExportsObject | (string | PackageJSONExportsObject)[];

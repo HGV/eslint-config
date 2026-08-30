@@ -102,7 +102,7 @@ const escapeRegExp = (s: string) => {
 
 const getIncorrectlyCasedAcronyms = (
   word: string,
-  acronyms: Required<MixedCaseAcronymOptions>[]
+  acronyms: Required<MixedCaseAcronymOptions>[],
 ) => {
   return [
     ...acronyms.reduce((errors, acronym) => {
@@ -123,7 +123,7 @@ const getIncorrectlyCasedAcronyms = (
 
 const correctWord = (
   word: string,
-  acronyms: Required<MixedCaseAcronymOptions>[]
+  acronyms: Required<MixedCaseAcronymOptions>[],
 ) => {
   for (const acronym of acronyms) {
     const regexp = new RegExp(escapeRegExp(acronym.value), "gi");
@@ -173,7 +173,7 @@ type ImportSource =
 
 const getImportSource = (
   context: Rule.RuleContext,
-  node: IdNode
+  node: IdNode,
 ): ImportSource => {
   const packageJSON = getPackageJSON();
   const options = context.options[0] as Options;
@@ -184,7 +184,7 @@ const getImportSource = (
 
   if (packageJSON) {
     for (const [key, shouldIgnore] of Object.entries(
-      options.ignoreFromPackageDependencies ?? {}
+      options.ignoreFromPackageDependencies ?? {},
     )) {
       if (shouldIgnore) {
         Object.keys(packageJSON[key] || {}).forEach((v) => ignoreSet.add(v));
@@ -193,7 +193,7 @@ const getImportSource = (
   }
 
   const importDefinition = variable?.defs.find(
-    (definition) => definition.type === "ImportBinding"
+    (definition) => definition.type === "ImportBinding",
   );
 
   if (!importDefinition?.parent.source.value) {
@@ -218,7 +218,7 @@ const getImportSource = (
 
 const checkCallExpression = (
   context: Rule.RuleContext,
-  node: ESTree.CallExpression
+  node: ESTree.CallExpression,
 ): boolean => {
   if (!(context.options[0] as Options).checks.checkCallExpressions) {
     return false;
@@ -246,7 +246,7 @@ const checkCallExpression = (
 
 const checkMemberExpression = (
   context: Rule.RuleContext,
-  node: ESTree.MemberExpression
+  node: ESTree.MemberExpression,
 ): boolean => {
   if (!(context.options[0] as Options).checks.checkMemberExpressions) {
     return false;
@@ -296,7 +296,7 @@ const conditions = createCheckers<[Rule.RuleContext, IdNode]>()({
     if (node.parent.type === "ImportSpecifier") {
       const importSource = getImportSource(
         context,
-        node.parent.local as IdNode
+        node.parent.local as IdNode,
       );
       return importSource.imported && !importSource.ignored;
     }
@@ -336,7 +336,7 @@ const conditions = createCheckers<[Rule.RuleContext, IdNode]>()({
 
 const mergeOptions = (
   acronyms: (MixedCaseAcronymOptions | string)[] | undefined,
-  globalConfig: Required<Omit<MixedCaseAcronymOptions, "value">>
+  globalConfig: Required<Omit<MixedCaseAcronymOptions, "value">>,
 ): Required<MixedCaseAcronymOptions>[] => {
   if (!acronyms) return [];
   return acronyms.map((acronym) => {
@@ -359,7 +359,7 @@ const checkWord = (
   context: Rule.RuleContext,
   node: ESTree.Node,
   word: string,
-  acronymOptions: Required<MixedCaseAcronymOptions>[]
+  acronymOptions: Required<MixedCaseAcronymOptions>[],
 ) => {
   const errors = getIncorrectlyCasedAcronyms(word, acronymOptions);
   if (errors.length > 0) {
@@ -369,7 +369,7 @@ const checkWord = (
       context,
       `Found incorrectly cased acronyms in ${node.type}: ${errors}`,
       node,
-      correctedWord
+      correctedWord,
     );
   }
 };
@@ -378,7 +378,7 @@ const report = (
   context: Rule.RuleContext,
   message: string,
   node: ESTree.Node,
-  correctedWord: string
+  correctedWord: string,
 ) => {
   context.report({
     message,
@@ -502,7 +502,7 @@ export default defineRule<Options, "no-mixed-case-acronyms">(
 
       if (
         options.disableOnFiles?.some((pattern) =>
-          nodePath.matchesGlob(filename, pattern)
+          nodePath.matchesGlob(filename, pattern),
         )
       ) {
         console.warn("ignored", filename, "matched glob");
@@ -531,7 +531,7 @@ export default defineRule<Options, "no-mixed-case-acronyms">(
                 node.loc?.start.line === cached.line &&
                 node.loc?.end.column === cached.endCol &&
                 node.loc?.end.line === cached.endLine &&
-                node.type === cached.type
+                node.type === cached.type,
             )
           ) {
             return;
@@ -541,20 +541,20 @@ export default defineRule<Options, "no-mixed-case-acronyms">(
             case options.checks.checkVariableDeclarations &&
               and(
                 conditions.isLeftSideVariableDefinition,
-                not(conditions.isObjectPattern)
+                not(conditions.isObjectPattern),
               )([context, node]):
             case options.checks.checkImports &&
               or(
                 conditions.isDefaultImport,
                 conditions.isNamespaceImport,
-                conditions.isCheckedImportSpecifier
+                conditions.isCheckedImportSpecifier,
               )([context, node]):
             case conditions.isArrayPatternDefinition([context, node]):
             case options.checks.checkObjectExpressions &&
               conditions.isObjectExpression([context, node]): {
               const incorrectlyNamedAcronyms = getIncorrectlyCasedAcronyms(
                 node.name,
-                acronymOptions
+                acronymOptions,
               );
 
               if (incorrectlyNamedAcronyms.length > 0) {
@@ -563,7 +563,7 @@ export default defineRule<Options, "no-mixed-case-acronyms">(
                   context,
                   `Found incorrectly cased acronyms: ${incorrectlyNamedAcronyms}`,
                   node,
-                  correctedWord
+                  correctedWord,
                 );
               }
             }
@@ -617,5 +617,5 @@ export default defineRule<Options, "no-mixed-case-acronyms">(
         },
       };
     },
-  }
+  },
 );

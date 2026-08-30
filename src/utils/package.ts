@@ -93,7 +93,7 @@ const sortObject = (value: unknown): unknown => {
       Object.keys(value)
         .sort()
         //@ts-expect-error - TS does not know what {}[string] could return, so it defaults to any
-        .map((key) => [key, sortObject(value[key])])
+        .map((key) => [key, sortObject(value[key])]),
     );
   }
 

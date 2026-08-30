@@ -30,7 +30,7 @@ export const not = <T>(condition: Checker<T>): Checker<T> => {
 
 export const createCheckers = <T>() => {
   return <ConditionSet extends Record<string, Checker<T>>>(
-    conditions: ConditionSet
+    conditions: ConditionSet,
   ) => {
     return conditions;
   };
